@@ -8,6 +8,7 @@ dependencies = [
     "geopandas>=1.1.4",
     "ipykernel>=7.3.0",
     "libpysal>=4.13.0",
+    "lightgbm>=4.7.0",
     "matplotlib>=3.10.9",
     "numpy>=2.2.6",
     "openpyxl>=3.1.5",
