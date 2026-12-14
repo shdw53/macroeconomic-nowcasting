@@ -1,0 +1,6 @@
+[core]
+    analytics = false
+    remote = storage
+['remote "storage"']
+    url = gdrive://1UEnciQIQQX8NttyIUb334ie8Gmh0M1_j/dvcstore
+    gdrive_client_id = 551252130374-68n522h73g9df3nfkrc3oi2rr5308lv2.apps.googleusercontent.com
