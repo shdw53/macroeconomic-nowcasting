@@ -5,6 +5,7 @@ requires-python = ">=3.10"
 dependencies = [
     "cryptography<44",
     "dvc[gdrive]>=3.67.1",
+    "fastapi>=0.162.5",
     "geopandas>=1.1.4",
     "ipykernel>=7.3.0",
     "libpysal>=4.13.0",
@@ -21,4 +22,5 @@ dependencies = [
     "scipy>=1.15.3",
     "seaborn>=0.13.2",
     "statsmodels>=0.15.0",
+    "uvicorn[standard]>=0.54.0",
 ]
