@@ -1,0 +1,20 @@
+{
+  "model_name": "Linear Regression",
+  "target_column": "grp_g",
+  "feature_columns": [
+    "ipp_total_rf",
+    "ipp_total",
+    "ipp_mining",
+    "ipp_manuf",
+    "ipp_energy",
+    "ipp_total_nbr",
+    "tax_ndfl_real",
+    "tax_total_real",
+    "wholesale",
+    "retail",
+    "agri",
+    "constr"
+  ],
+  "rmse_val": 2.97,
+  "rmse_test": 4.16
+}

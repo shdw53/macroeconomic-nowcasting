@@ -15,3 +15,8 @@ class OnePointForecast(BaseModel):
     retail: float | None = Field(default=None, description="Розничная торговля")
     agri: float | None = Field(default=None, description="Сельское хозяйство")
     constr: float | None = Field(default=None, description="Строительство")
+
+class PredictResponse(BaseModel):
+    prediction: float = Field(..., description="Предсказание модели на основе переданных фичей")
+    missing_features: list[str] = Field(..., description="Список фичей, замененных на медиану")
+    model: str = Field(..., description="Название модели, которая была использована для предсказания")
