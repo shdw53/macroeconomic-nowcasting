@@ -1,5 +1,10 @@
 {
   "model_name": "Linear Regression",
+  "model_version": "linear_regression_2026-12-20",
+  "trained_at": "2026-12-20",
+  "train_start_year": 2011,
+  "train_end_year": 2021,
+  "sklearn_version": "1.9.1",
   "target_column": "grp_g",
   "feature_columns": [
     "ipp_total_rf",
