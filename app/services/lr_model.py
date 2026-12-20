@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from app.config import settings
 
 import pandas as pd
+import sklearn
 from fastapi import FastAPI
 
 logger = logging.getLogger(__name__)
@@ -14,6 +15,9 @@ async def lifespan(app: FastAPI):
     try:
         with settings.model_path.open("rb") as file:
             app.state.coef = pickle.load(file)
+        saved_version = app.state.coef.get("sklearn_version")
+        if saved_version != sklearn.__version__:
+            logger.warning(f"Модель сохранена в sklearn {saved_version}, а сервис запущен на {sklearn.__version__}")
     except FileNotFoundError:
         logger.error(f"Не найдена модель в {settings.model_path}")
         app.state.coef = None

@@ -7,8 +7,12 @@ router = APIRouter(tags=["System"])
 # info ручка
 
 @router.get("/info", response_model=InfoResponse)
-async def info():
-    return InfoResponse()
+async def info(request: Request):
+    artifact = request.app.state.coef
+    model_name = artifact["model_name"] if artifact is not None else "не загружена"
+    return InfoResponse(description="Сервис используется для получения предсказаний по данным российского ВРП на основе временных рядов. "
+                                    f"Используемая модель: {model_name}. "
+                                    "В будущих версиях планируется добавить выбор модели.")
 
 # health check ручка
 
