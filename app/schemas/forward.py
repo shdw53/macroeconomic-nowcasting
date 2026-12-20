@@ -59,6 +59,7 @@ class OnePointForecast(BaseModel):
 
 
 class PredictResponse(BaseModel):
+    history_id: int = Field(..., description="Номер записи в истории запросов")
     prediction: float = Field(..., description="Оценка роста реального ВРП региона за год, % к прошлому году")
     missing_features: list[str] = Field(..., description="Список признаков, замененных на медиану")
     model: str = Field(..., description="Название модели, которая была использована для предсказания")

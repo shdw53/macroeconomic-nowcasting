@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.routers import models, system, forward
+from app.routers import models, system, forward, history
 from app.services import lr_model
 
 
@@ -10,3 +10,4 @@ app = FastAPI(title="GRP nowcasting API", description="Training in creating API 
 app.include_router(system.router)
 app.include_router(models.router)
 app.include_router(forward.router)
+app.include_router(history.router)
