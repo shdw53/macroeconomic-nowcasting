@@ -1,0 +1,25 @@
+{
+  "model_name": "Linear Regression",
+  "model_version": "linear_regression_2026-12-20",
+  "trained_at": "2026-12-20",
+  "train_start_year": 2011,
+  "train_end_year": 2021,
+  "sklearn_version": "1.9.1",
+  "target_column": "grp_g",
+  "feature_columns": [
+    "ipp_total_rf",
+    "ipp_total",
+    "ipp_mining",
+    "ipp_manuf",
+    "ipp_energy",
+    "ipp_total_nbr",
+    "tax_ndfl_real",
+    "tax_total_real",
+    "wholesale",
+    "retail",
+    "agri",
+    "constr"
+  ],
+  "rmse_val": 2.97,
+  "rmse_test": 4.16
+}
