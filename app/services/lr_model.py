@@ -1,26 +1,24 @@
 import logging
 import pickle
 from contextlib import asynccontextmanager
-from pathlib import Path
+from app.config import settings
 
 import pandas as pd
 from fastapi import FastAPI
 
 logger = logging.getLogger(__name__)
 
-MODEL_PATH = Path(__file__).parents[2] / "artifacts" / "linear_regression.pkl" # находим путь к файлу с моделью относительно текущего файла
-
 
 @asynccontextmanager # взято из https://fastapi.tiangolo.com/ru/advanced/lifespan/#use-a-lifespan-context-manager , позводяет один раз загрузить модель при старте приложения и использовать ее в дальнейшем без повторной загрузки
 async def lifespan(app: FastAPI):
     try:
-        with MODEL_PATH.open("rb") as file: # открываем файл и один и дальше загружаем модель в память
+        with settings.model_path.open("rb") as file:
             app.state.coef = pickle.load(file)
-    except FileNotFoundError: # если файл не найден, то логируем ошибку через logger и устанавливаем значение None
-        logger.error(f"Не найдена модель в {MODEL_PATH}")
+    except FileNotFoundError:
+        logger.error(f"Не найдена модель в {settings.model_path}")
         app.state.coef = None
     yield
-    app.state.coef = None # при завершении работы приложения удаляем модель из памяти
+    app.state.coef = None  # при завершении работы приложения удаляем модель из памяти
 
 
 def predict(coef: dict, data: dict[str, float | None]) -> tuple[float, list[str]]:
