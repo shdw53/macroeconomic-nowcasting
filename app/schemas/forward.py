@@ -63,3 +63,4 @@ class PredictResponse(BaseModel):
     missing_features: list[str] = Field(..., description="Список признаков, замененных на медиану")
     model: str = Field(..., description="Название модели, которая была использована для предсказания")
     model_version: str = Field(..., description="Версия модели, которая была использована для предсказания")
+    history_id: int = Field(description="id записи в истории предсказаний")
