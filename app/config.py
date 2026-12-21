@@ -19,6 +19,15 @@ class Settings(BaseSettings):
     db_user: str
     db_password: str
     db_name: str
+    
+    # авторизация
+    jwt_secret: str
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 30
+
+    # единственный пользователь API
+    api_username: str
+    api_password: str
 
     @property
     def database_url(self) -> URL:
