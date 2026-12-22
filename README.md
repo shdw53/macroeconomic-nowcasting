@@ -96,3 +96,86 @@ uv sync
 ```
 
 Открыть папку в VS Code и в ноутбуке выбрать ядро проекта macroeconomic-nowcasting `.venv`.
+
+## Запуск сервиса
+
+## Настройка окружения
+
+В корне проекта необходимо создать файл .env:
+```
+db_user=postgres
+db_password=your_password
+db_name=grp_db
+db_port=5432
+db_host=db
+
+jst_secret=your_secret_key
+
+api_username=admin
+api_password=your_api_password
+```
+
+Заменить пароли и секретный ключ на собственные значения
+
+## Запуск
+
+Из корня проекта:
+```
+docker compose up --build
+```
+
+Для остановки Ctrl + C и 
+```
+docker compose down
+```
+
+## Документация
+
+Swagger:
+
+http://localhost:8000/docs
+
+## Примеры
+
+**Пример запроса для получения JWT-токена**
+
+```
+curl -X POST "http://localhost:8000/auth/token" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "username=admin&password=your_api_password"
+```
+
+Или для Windows
+
+```
+curl.exe -X 'POST' 'http://localhost:8000/auth/token' -H 'accept: */*' -H 'Content-Type: application/x-www-form-urlencoded' -d 'grant_type=password&username=your_username&password=your_password25&scope=&client_id=string&client_secret=your_api_password'
+```
+
+**Пример для получения предсказания**
+
+```
+curl -X 'POST' \
+  'http://localhost:8000/forward' \
+  -H 'accept: */*' \
+  -H 'Authorization: Bearer your_access_token' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "as_of": "2025-02-28",
+  "features": {
+    "agri": 1.2,
+    "constr": 16.9,
+    "ipp_energy": -7.7,
+    "ipp_manuf": 6.1,
+    "ipp_mining": 13.1,
+    "ipp_total": 4.5,
+    "ipp_total_nbr": 4.8,
+    "ipp_total_rf": 5,
+    "retail": 13,
+    "tax_ndfl_real": 4.8,
+    "tax_total_real": 4.6,
+    "wholesale": -0.6
+  },
+  "region": "Республика Татарстан",
+  "year": 2024
+}'
+```
