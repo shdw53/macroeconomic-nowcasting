@@ -1,4 +1,13 @@
 services:
+
+  api:
+    build: .
+    ports: ["8000:8000"]
+    env_file:
+      - .env
+    depends_on:
+      db: {condition: service_healthy}
+
   db:
     image: postgres:17
     environment:
@@ -13,7 +22,7 @@ services:
       test: ["CMD-SHELL", "pg_isready -U ${db_user} -d ${db_name}"]
       interval: 5s
       timeout: 3s
-      retries: 10
+      retries: 10 
 
 volumes:
   db_data:

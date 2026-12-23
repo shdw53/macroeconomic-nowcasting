@@ -1,0 +1,7 @@
+.venv
+.git
+__pycache__
+.env
+EDA/data
+*.ipynb
+.pytest_cache
